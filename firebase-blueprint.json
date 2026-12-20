@@ -1,0 +1,388 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing contact details and optional donor registration info.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "number",
+          "description": "Age in years (0 means unspecified, otherwise 18-75)."
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "lastDonationDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "currentAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250
+        },
+        "permanentAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "pattern": "^(|[+0-9\\-\\s()]{6,30})$"
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "listedAsDonor": {
+          "type": "boolean"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "location": {
+          "type": "string",
+          "enum": ["", "bd", "abroad"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "firstName", "lastName", "bloodGroup", "email", "phone", "listedAsDonor", "createdAt", "updatedAt"]
+    },
+    "Donor": {
+      "title": "Donor",
+      "description": "Opt-in public blood donor directory listing used on Find Blood / Search Donor page.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "age": {
+          "type": "number",
+          "description": "Optional donor age (0 or 18-65)."
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[+0-9\\-\\s()]{6,30}$"
+        },
+        "currentAddress": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 250
+        },
+        "district": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "upazila": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["Available", "Not Available"]
+        },
+        "consent": {
+          "type": "boolean"
+        },
+        "lastDonationDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "photoData": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60000
+        },
+        "listed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "bloodGroup", "phone", "currentAddress", "lastDonationDate", "listed", "createdAt", "updatedAt"]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "Blood request submitted by a user needing blood for a patient.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "bagsNeeded": {
+          "type": "number",
+          "description": "Number of blood bags required (1 to 20)."
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[+0-9\\-\\s()]{6,30}$"
+        },
+        "isEmergency": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "fulfilled", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "patientName", "bloodGroup", "bagsNeeded", "hospitalName", "phone", "isEmergency", "status", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Message sent via the About & Contact page.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "contact", "subject", "message", "createdAt"]
+    },
+    "PhoneLookup": {
+      "title": "PhoneLookup",
+      "description": "Maps a normalized phone number to an account email so users can sign in with phone or email.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "updatedAt"]
+    },
+    "UsernameLookup": {
+      "title": "UsernameLookup",
+      "description": "Exact-match lookup mapping a normalized lowercase username to account email for Username+Password login.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "updatedAt"]
+    },
+    "DonorRequest": {
+      "title": "DonorRequest",
+      "description": "Normal user request to join as a blood donor pending admin approval.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "age": {
+          "type": "number"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[+0-9\\-\\s()]{6,30}$"
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
+        },
+        "address": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 250
+        },
+        "lastDonationDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "photoData": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "added", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "phone", "bloodGroup", "address", "lastDonationDate", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to the account owner and foundation admin."
+    },
+    "/phoneLookup/{phoneKey}": {
+      "schema": { "$ref": "#/entities/PhoneLookup" },
+      "description": "Exact-match lookup table for phone number login (listing disabled)."
+    },
+    "/usernameLookup/{username}": {
+      "schema": { "$ref": "#/entities/UsernameLookup" },
+      "description": "Exact-match lookup table for username+password login (listing disabled)."
+    },
+    "/donors/{donorId}": {
+      "schema": { "$ref": "#/entities/Donor" },
+      "description": "Opt-in registered blood donors published by Admin only."
+    },
+    "/donorRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DonorRequest" },
+      "description": "Requests submitted by normal users asking Admin to add them to Find Blood."
+    },
+    "/bloodRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequest" },
+      "description": "Emergency and routine blood requests linked to requester and visible to admin."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Messages submitted from the About & Contact form."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-bangla: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-mnf-red: #C8102E;
+  --color-mnf-red-dark: #9B0A22;
+  --color-mnf-blue: #0D47A1;
+  --color-mnf-blue-dark: #072A63;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lang-bn {
+    font-family: var(--font-bangla);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

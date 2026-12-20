@@ -1,0 +1,6 @@
+{
+  "name": "MNF - Manobotar Need Foundation",
+  "description": "Bilingual Bangla and English blood donation and donor finder app for Manobotar Need Foundation in Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
